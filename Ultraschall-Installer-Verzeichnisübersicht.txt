@@ -1,0 +1,125 @@
+Ultraschall Plugin:
+  wenn wir ein neues Plugin haben wollen(Mac und Windows)
+    - Änderungen im ultraschall-plugin-repo
+    - Release bauen
+    - die Release in das ultraschall-portable reinpacken
+    - dann Installer bauen, denn der benutzt das ultraschall-Plugin aus dem portable/UserPlugins/
+  für Linux wird das Plugin extra gebaut
+
+
+Ultraschall Installer Dependencies
+Ordner und Files:
+  Windows:
+    Installer Action:
+      woher kommen die und müssen wir die updaten?
+        custom_action.dll
+        custom-action-CA.dll
+    
+    Installer ressources:
+        background.bmp - updaten auf neues US-Logo
+        banner.bmp - updaten auf neues US-Logo
+        license.rtf - Copyright updaten auf neue Jahreszahl 
+        distribution.wxs - beschreibt, wie der Installer so geht
+                           Versionsnummer updaten auf aktuelle US-Versionsnummer
+        ultraschall.css - vermutlich UI-Design/Colors der Doku-Files, die von Pandoc konvertiert werden
+    
+    studiolink:
+        updaten der Studiolink-Version für Windows(vst3)
+        Dateinamenveränderungen müssen in distribution.wxs angepasst werden
+        
+    studio-link-onair:
+        updaten der StudiolinkOnAir-Version für Windows(vst3)
+        Dateinamenveränderungen müssen in distribution.wxs angepasst werden
+    
+    Soundboard:
+      -- wird das erst gebaut im Soundboard-repo und dann hier im Ordner überschrieben?
+      Soundboard.vst3 
+    
+    ultraschall-theme:
+      - wird nicht mehr verwendet, kann wohl aufgeräumt oder sogar gelöscht werden
+      
+    License
+      - updaten der Jahreszahl
+
+    README.md
+      - mal updaten
+    
+    build.ps1
+      - WICHTIG: build/ultraschall-theme beinhaltet den ultraschall-portable-master-branch
+      - baut den Installer
+      - baut auch die Documentation-Files als HTML mit PanDoc; zieht sie aus dem ultraschall-ressources
+        und benutzt die ultraschall.css aus dem installer ressources-Ordner:
+          README.md
+          INSTALL.md
+          CHANGELOG.md
+       die werden gezogen aus dem ultraschall-plugin-Repo/docs
+          müssen dort geupdated werden
+      
+      - Remove-Item - die Dateien durchschauen, ob alle vorhanden sind oder welche unnütz
+        löscht die MAc und Linux-Plugins wie SWS und JS-Extension
+      
+  Mac:
+    installer-resources:
+      Background-Images und die license.html für das DMG 
+    
+    installer-scripts:
+      distribution.xml 
+        - os-Version anpassen
+      preinstall
+        - Shellscript, löscht alte legacy Files
+        - eventuell müssen aktuellere components in dem File gelöscht werden, weil bislang nur bis 4.0 alte Components gelöscht werden
+      ultraschall.css
+    
+    soundflower-uninstaller/Scripts:
+      preinstall 
+        - löscht Soundflower
+    
+    studio-link:
+      payload:
+        - beinhaltet Studiolink-Components
+      scripts:
+        - preinstall - löscht alte Versionen
+      
+    studio-link-onair
+      payload:
+        beinhaltet SL-OnAir-Components
+      scripts:
+        preinstall - löscht alte Versionen
+        
+    ultraschall-hub - entfernen
+    
+    ultraschall-scripts:
+      Remove legacy audio devices.command - legt ein cmd-File zum Entfernen von legacy Devices an, welches im DMG zu finden ist
+      Uninstall.command - mal prüfen, ob das File noch funzt
+    
+    ultraschall-soundboard:
+      payload/Soundboard.Component/Contents - das Soundboard als Component(warum nicht als VST3 für UserPlugins/FX/ ? )
+      scripts:
+        preinstall - löscht alte Versionen vom Soundboard
+        
+    ultraschall-theme:
+      payload:
+        alte Themes(ReaperConfigZip-Files), die wahrscheinlich nicht mehr benutzt werden
+    
+      scripts:
+        preinstall - macht Backup vom alten $HOME/Application Support/REAPER nach $HOME/Application Support/Ultraschall/Backups/$BACKUP_TIMESTAMPS
+        postinstall - restored TrackTemplates und ProjectTemplates aus dem Backup
+
+    build.sh - baut den Installer für Github
+             - Versionsnummern anpassen
+             - eventuell Ultraschall-Hub-Kopier-Zeile entfernen
+             - signed auch das pkg-File(nicht das DMG-File(!)) sowie die Command/Uninstall-scripts
+             - benutzt AppleScript um das finala DMG zu bauen?
+
+  Linux:
+    installer-scripts:
+      install.sh - installiert per kopieren und entfernen alter Versionen ein Ultraschall in das Standard-Verzeichnis von Reaper(was wir annehmen, dass er da liegt)
+      ultraschall.css - wird von der Doku verwendet, nachdem Pandoc die Doku von MD zu HTML konvertiert hat
+    scripts:
+      ultraschall.css - warum doppelt? Kann wahrscheinlich weg.
+      build.sh - baut den Installer für arm und ohne arm(wird zweimal gestartet durch den Build-Prozess für beide Pakete, einmal Arm und einmal nicht Arm)
+               - baut Soundboard und Plugin per Buildprozess, aber nicht das Studiolink
+               - lädt Fonts runter, eventuell durch nen Archive.org Link ersetzen, damits stabiler ist?
+               - erstellt ne tar-Datei, mehrere Ordner für die verschiedenen Komponenten und build.sh
+               - baut dann tar.gz-File
+            
