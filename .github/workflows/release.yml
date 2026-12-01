@@ -22,7 +22,7 @@ jobs:
         os: [ubuntu-22.04, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: install (linux)
         run: sudo apt-get install cmake pandoc ninja-build libxrandr-dev libxinerama-dev libxcursor-dev libasound2-dev libcurl4-openssl-dev libfreetype-dev
@@ -36,7 +36,7 @@ jobs:
         run: brew install pandoc
         if: matrix.os == 'macos-latest'
 
-      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: TheMrMilchmann/setup-msvc-dev@v4
         with:
           arch: x64
 
@@ -64,25 +64,25 @@ jobs:
           ./build.sh --release
         if: matrix.os == 'macos-latest'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{needs.configure.outputs.build_id}}-${{ matrix.os }}
           path: linux/build/artifacts/*
         if: matrix.os == 'ubuntu-22.04'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{needs.configure.outputs.build_id}}-${{ matrix.os }}
           path: linux/build/artifacts/*
         if: matrix.os == 'ubuntu-22.04-arm'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{needs.configure.outputs.build_id}}-${{ matrix.os }}
           path: windows/build/artifacts/*
         if: matrix.os == 'windows-latest'
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{needs.configure.outputs.build_id}}-${{ matrix.os }}
           path: macos/build/artifacts/*
