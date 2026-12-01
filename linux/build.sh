@@ -283,9 +283,14 @@ cp -r ultraschall-portable ultraschall-theme
 rm -rf ultraschall-theme/.git
 rm -f ultraschall-theme/.gitignore
 
-rm -rf ultraschall-theme/Plugins
-rm -rf ultraschall-theme/UserPlugins
+# delete windows and macos plugins
+rm -f UserPlugins/*.dll
+rm -f UserPlugins/*.dylib
+
+rm -rf ultraschall-theme/UserPlugins/FX
 rm -f ultraschall-theme/Default_6.0.ReaperThemeZip
+
+rm -rf ultraschall-theme/Plugins
 rm -f ultraschall-theme/reamote.exe
 rm -f ultraschall-theme/ColorThemes/Default_6.0.ReaperThemeZip
 rm -f ultraschall-theme/ColorThemes/Default_5.0.ReaperThemeZip
