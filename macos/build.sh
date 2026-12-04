@@ -494,6 +494,8 @@ if [ -d $ULTRASCHALL_PAYLOAD_DIRECTORY ]; then
 
   # this is very required
   sync
+  sleep 10 # wait a bit, before unmounting
+  sync
 
   #-------------------------------------------------------------------------------
   echo "Unmounting intermediate installer disk image..."
