@@ -25,21 +25,19 @@ if [ -d "$HOME/.config/REAPER" ]; then
   echo "Done."
 
   echo "Installing the Ultraschall StudioLink plugin..."
-  mkdir -p "$HOME/.vst3"
-  rm -rf "$HOME/.vst3/studio-link-plugin.vst"
-  cp -fr ./custom-plugins/studio-link-plugin.vst "$HOME/.vst3"
+  mkdir -p "$HOME/.config/REAPER/UserPlugins/FX"
+  cp -f ./custom-plugins/StudioLink.clap "$HOME/.config/REAPER/UserPlugins/FX"
   echo "Done."
 
   echo "Installing the Ultraschall StudioLink OnAir plugin..."
-  mkdir -p "$HOME/.lv2"
-  rm -rf "$HOME/.lv2/studio-link-onair.lv2"
-  cp -fr ./custom-plugins/studio-link-onair.lv2 "$HOME/.lv2"
+  mkdir -p "$HOME/.config/REAPER/UserPlugins/FX"
+  cp -f ./custom-plugins/StudioLinkOnAir.clap "$HOME/.config/REAPER/UserPlugins/FX"
   echo "Done."
 
   echo "Installing the Ultraschall Soundboard plugin..."
-  mkdir -p "$HOME/.vst3"
+  mkdir -p "$HOME/.config/REAPER/UserPlugins/FX"
   rm -rf "$HOME/.vst3/Soundboard.vst3"
-  cp -fr ./custom-plugins/Soundboard.vst3 "$HOME/.vst3"
+  cp -fr ./custom-plugins/Soundboard.vst3 "$HOME/.config/REAPER/UserPlugins/FX"
   echo "Done."
 
   echo "Installing the Ultraschall REAPER Scripts..."
