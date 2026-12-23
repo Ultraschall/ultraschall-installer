@@ -3,41 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>files</key>
-	<dict>
-		<key>Resources/RecentFilesMenuTemplate.nib</key>
-		<data>
-		4cEN55flubpq9bxeGSBG3zMPYQw=
-		</data>
-		<key>Resources/StudioLink.rsrc</key>
-		<data>
-		r+i35LaFNv0IAKbR+YPTlz6Womk=
-		</data>
-	</dict>
+	<dict/>
 	<key>files2</key>
-	<dict>
-		<key>Resources/RecentFilesMenuTemplate.nib</key>
-		<dict>
-			<key>hash</key>
-			<data>
-			4cEN55flubpq9bxeGSBG3zMPYQw=
-			</data>
-			<key>hash2</key>
-			<data>
-			cY60xaOlVk3YMq6aNs9knz7yV86JbdkhaT7rYQG9AIo=
-			</data>
-		</dict>
-		<key>Resources/StudioLink.rsrc</key>
-		<dict>
-			<key>hash</key>
-			<data>
-			r+i35LaFNv0IAKbR+YPTlz6Womk=
-			</data>
-			<key>hash2</key>
-			<data>
-			O8h3nzjHATcaHMQVASx+2RO8yHR1JPcivMyp8go9/cU=
-			</data>
-		</dict>
-	</dict>
+	<dict/>
 	<key>rules</key>
 	<dict>
 		<key>^Resources/</key>
